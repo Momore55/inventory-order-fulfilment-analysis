@@ -211,7 +211,7 @@ organised_data = {}
 paid_payment = 0
 pending_payment = 0
 cancelled_payment = 0
-fufilled_orders = {}
+paid_orders = {}
 for transactions in orders:
     items = transactions['items']
     payment_status = transactions['payment_status']
@@ -232,19 +232,20 @@ for order_id, order_details in organised_data.items():
             for product, product_qty in items_bought.items():
                 if payment_status == 'paid':
                     paid_payment += 1
-                if product not in fufilled_orders.keys():
-                        fufilled_orders[product] = product_qty
-                elif product in fufilled_orders.keys():
-                    fufilled_orders[product] += product_qty
-                        
-                        
+                    if product not in paid_orders.keys():
+                            paid_orders[product] = product_qty
+                    elif product in paid_orders.keys():
+                        paid_orders[product] += product_qty
                     
                     
-                    print(fufilled_orders)
                 elif payment_status == 'pending':
                     pending_payment += 1
                 elif payment_status == 'cancelled':
                     cancelled_payment += 1
                 
+print(paid_orders)      
 
-# print(fufilled_orders)
+
+for product in inventory.keys() and paid_orders.keys():
+    total = inventory[product]['quantity'] - paid_orders[product]
+    print(total)
