@@ -207,18 +207,36 @@ orders = [
 restocking_budget = 150_000
 
 
-organised_data = []
+organised_data = {}
+paid_payment = 0
+pending_payment = 0
+cancelled_payment = 0
 for transactions in orders:
     items = transactions['items']
     payment_status = transactions['payment_status']
     customer = transactions['customer']
     order_id = transactions['order_id']
 
-
-    organised_data.append({order_id : {payment_status: {customer: items}}})
+    organised_data[order_id] = {payment_status: {customer: items}}
 # print(organised_data) 
 
 #no need to restructue the data strucuture of out invesntory we can acess it easily
 
 total_orders_count = len(organised_data)
-print(total_orders_count)
+
+for order_id, order_details in organised_data.items():
+    for payment_status, customer_details in order_details.items():
+        payment_status = payment_status.lower().strip()
+        for customer, items_bought in customer_details.items():
+            for product, product_qty in items_bought.items():
+                if payment_status == 'paid':
+                    paid_payment += 1
+                    
+                    print(product, product_qty)
+                elif payment_status == 'pending':
+                    pending_payment += 1
+                elif payment_status == 'cancelled':
+                    cancelled_payment += 1
+                
+
+# print(pending_payment)
