@@ -204,18 +204,21 @@ orders = [
         "items": {"rice": 10, "vegetable_oil": 5, "beans": 8}
     }
 ]
+restocking_budget = 150_000
 
 
 organised_data = []
-restocking_budget = 150_000
-def prepare_order_details():
-
-    for transactions in orders:
-        items = transactions['items']
-        payment_status = transactions['payment_status']
-        customer = transactions['customer']
-        order_id = transactions['order_id']
+for transactions in orders:
+    items = transactions['items']
+    payment_status = transactions['payment_status']
+    customer = transactions['customer']
+    order_id = transactions['order_id']
 
 
-        organised_data.append({order_id : {payment_status: {customer: items}}})
-    print(organised_data) 
+    organised_data.append({order_id : {payment_status: {customer: items}}})
+# print(organised_data) 
+
+#no need to restructue the data strucuture of out invesntory we can acess it easily
+
+total_orders_count = len(organised_data)
+print(total_orders_count)
